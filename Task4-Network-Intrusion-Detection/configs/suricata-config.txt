@@ -1,0 +1,42 @@
+Suricata Configuration Summary
+==============================
+
+Version:
+Suricata 8.0.6
+
+Operating System:
+Kali Linux
+
+Network Interface:
+eth0
+
+Capture Method:
+AF_PACKET
+
+AF_PACKET Cluster ID:
+99
+
+Rule Files:
+- suricata.rules
+- local.rules
+
+Custom Detection Rule:
+alert icmp any any -> any any (msg:"LOCAL TEST - ICMP Ping Detected"; sid:1000001; rev:1;)
+
+Configuration Validation:
+sudo suricata -T -c /etc/suricata/suricata.yaml
+
+Validation Result:
+Configuration provided was successfully loaded. Exiting.
+
+Service:
+suricata.service
+
+Service Status:
+Active (running)
+
+Test Traffic:
+ping -c 4 8.8.8.8
+
+Expected Detection:
+LOCAL TEST - ICMP Ping Detected
